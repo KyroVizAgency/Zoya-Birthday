@@ -22,6 +22,7 @@ a {
   width: 1100px;
   height: 680px;
   margin-top: 10px;
+  transform-origin: center top;
 }
 #text {
   width: 272px;

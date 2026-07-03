@@ -2,7 +2,8 @@
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <title>HBD love</title>	    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Zoya's Birthday 🌸</title>	    
     <link type="text/css" rel="stylesheet" href="./file/default.css">
     <script type="text/javascript" src="./file/jquery.min.js"></script>
     <script type="text/javascript" src="./file/jscex.min.js"></script>
@@ -30,13 +31,11 @@
         <div id="wrap">
             <div id="text">
                 <div id="code">
-                    <span class="say">My beautiful wife 💞</span><br>
+                    <span class="say">To Zoya 💗</span><br>
                     <span class="say">Happy Birthday 🎈</span><br>
-                    <span class="say">May Allah bless you 🍀</span><br>
-                    <span class="say">And give u many happiness 💕</span><br>
-                    <span class="say">I loved you ❤️</span><br>
-                    <span class="say">And I will always love u 🥺 ❤️</span><br>
-                    <span class="say">Hope u have a great day today ❤️😘</span><br>
+                    <span class="say">May Allah bless you always and fill your life with happiness, success, and beautiful moments 🌸</span><br>
+                    <span class="say">I hope today brings a big smile to your face ✨</span><br>
+                    <span class="say">Have a lovely birthday and keep shining always 🤍</span><br>
                 </div>
             </div>
             <div id="clock-box">
@@ -178,6 +177,25 @@
 
         runAsync().start();
     })();
+    </script>
+    
+    <!-- Mobile Auto-Scaling Logic -->
+    <script>
+        function resizeForMobile() {
+            var wrap = document.getElementById('wrap');
+            // The canvas is hardcoded to 1100x680
+            var scale = Math.min(window.innerWidth / 1100, window.innerHeight / 680);
+            if (scale < 1) {
+                wrap.style.transform = 'scale(' + scale + ')';
+                // Adjust margin top so it doesn't get cut off on very small screens
+                wrap.style.marginTop = ( (680 * scale - 680) / 2 + 10 ) + 'px';
+            } else {
+                wrap.style.transform = 'none';
+                wrap.style.marginTop = '10px';
+            }
+        }
+        window.addEventListener('resize', resizeForMobile);
+        resizeForMobile(); // Run on load
     </script>
 </body>
 </html>
