@@ -103,8 +103,9 @@
         canvas.click(function(e) {
             playAudio();
             var offset = canvas.offset(), x, y;
-            x = e.pageX - offset.left;
-            y = e.pageY - offset.top;
+            var scale = window.globalScaleFactor || 1;
+            x = (e.pageX - offset.left) / scale;
+            y = (e.pageY - offset.top) / scale;
             if (seed.hover(x, y)) {
                 hold = 0; 
                 canvas.unbind("click");
@@ -113,8 +114,9 @@
             }
         }).mousemove(function(e) {
             var offset = canvas.offset(), x, y;
-            x = e.pageX - offset.left;
-            y = e.pageY - offset.top;
+            var scale = window.globalScaleFactor || 1;
+            x = (e.pageX - offset.left) / scale;
+            y = (e.pageY - offset.top) / scale;
             canvas.toggleClass('hand', seed.hover(x, y));
         });
 
@@ -189,10 +191,12 @@
                 var offsetY = (window.innerHeight - 680 * scale) / 2;
                 wrap.style.transformOrigin = 'top left';
                 wrap.style.transform = 'translate(' + offsetX + 'px, ' + offsetY + 'px) scale(' + scale + ')';
+                window.globalScaleFactor = scale;
             } else {
                 wrap.style.transform = 'none';
                 wrap.style.margin = '0 auto';
                 wrap.style.marginTop = '10px';
+                window.globalScaleFactor = 1;
             }
         }
         window.addEventListener('resize', resizeForMobile);
