@@ -183,14 +183,15 @@
     <script>
         function resizeForMobile() {
             var wrap = document.getElementById('wrap');
-            // The canvas is hardcoded to 1100x680
             var scale = Math.min(window.innerWidth / 1100, window.innerHeight / 680);
             if (scale < 1) {
-                wrap.style.transform = 'scale(' + scale + ')';
-                // Adjust margin top so it doesn't get cut off on very small screens
-                wrap.style.marginTop = ( (680 * scale - 680) / 2 + 10 ) + 'px';
+                var offsetX = (window.innerWidth - 1100 * scale) / 2;
+                var offsetY = (window.innerHeight - 680 * scale) / 2;
+                wrap.style.transformOrigin = 'top left';
+                wrap.style.transform = 'translate(' + offsetX + 'px, ' + offsetY + 'px) scale(' + scale + ')';
             } else {
                 wrap.style.transform = 'none';
+                wrap.style.margin = '0 auto';
                 wrap.style.marginTop = '10px';
             }
         }
